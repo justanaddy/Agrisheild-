@@ -1,0 +1,581 @@
+/* Shared palette and navigation */
+:root {
+  --green: #116346;
+  --ink: #142f29;
+  --muted: #586d67;
+  --border: #dfe7e1;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  font:
+    15px/1.45 "Segoe UI",
+    sans-serif;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top left, #c9e7d3, transparent 52%),
+    radial-gradient(ellipse at bottom right, #f5eac2, transparent 44%),
+    #edf5ed;
+  color: var(--ink);
+  isolation: isolate;
+}
+/* Keep the decorative layers behind every control, including the map. */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {
+  background:
+    url("/rice-border.svg") left bottom / clamp(150px, 16vw, 320px) auto no-repeat,
+    url("/terraces.svg") center / 100% 100% no-repeat;
+}
+body::after {
+  transform: scaleX(-1);
+  background: url("/rice-border.svg") left 28% / clamp(130px, 14vw, 270px) auto no-repeat;
+}
+@media (max-width: 720px) {
+  body::before {
+    background-size: 105px auto, 170% 100%;
+    background-position: left bottom, left center;
+  }
+  body::after {
+    background-size: 95px auto;
+  }
+}
+main,
+nav {
+  width: min(1180px, 93%);
+  margin: auto;
+}
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+}
+nav,
+.tabs,
+nav strong,
+nav small,
+button,
+.row,
+.row span,
+h2,
+.sub,
+.now div small,
+.between,
+aside,
+.source {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav {
+  height: 80px;
+  justify-content: space-between;
+}
+nav strong {
+  font-size: 25px;
+  letter-spacing: -1px;
+  color: #104830;
+}
+svg.lucide {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+nav strong svg.lucide {
+  width: 36px;
+  height: 36px;
+  fill: #147953;
+  color: white;
+  background: #147953;
+  border-radius: 12px;
+  padding: 4px;
+}
+.tabs {
+  gap: 3px;
+  padding: 4px;
+  border-radius: 13px;
+  background: #f1f5f2;
+}
+button {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 19px;
+  cursor: pointer;
+  color: var(--muted);
+  justify-content: center;
+  transition: background 0.16s;
+}
+button:hover {
+  background: #e2ece4;
+}
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid #399873;
+  outline-offset: 3px;
+}
+button[aria-pressed="true"] {
+  color: var(--green);
+  background: white;
+  box-shadow: 0 1px 5px #163b2522;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+nav small {
+  color: #705720;
+  background: #fff5d9;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-weight: 600;
+  margin-left: 36px;
+}
+main {
+  padding: 26px 0;
+}
+.hero {
+  /* Keep the title on the shaded side while preserving the sunrise. */
+  background:
+    linear-gradient(90deg, #052e26f5, #063b2cca 35%, transparent 64%),
+    #104533 url("/paddy.jpg") center 40% / cover no-repeat;
+  padding: 52px 40px;
+  color: white;
+  border-radius: 22px;
+  margin-bottom: 22px;
+  overflow-wrap: anywhere;
+}
+.hero small {
+  font-weight: 700;
+  color: #c9ee9f;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+h1 {
+  margin: 4px 0 15px;
+  line-height: 1.2;
+  font-size: clamp(30px, 3.3vw, 42px);
+  letter-spacing: -1.4px;
+}
+.row {
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 14px;
+}
+.row svg {
+  color: #cef3ae;
+}
+.grid {
+  display: grid;
+  grid-template-columns: 1.46fr 1fr;
+  gap: 22px;
+}
+section {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  padding: 24px 26px;
+  min-width: 0;
+  box-shadow: 0 3px 9px #243e2a04;
+}
+h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  letter-spacing: -0.55px;
+}
+h2 svg.lucide {
+  color: var(--green);
+  width: 23px;
+  height: 23px;
+}
+em,
+p,
+details,
+footer {
+  font-size: 14px;
+  color: var(--muted);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+b {
+  font-size: 38px;
+  letter-spacing: -1.5px;
+  line-height: 1.2;
+}
+.source,
+.between span,
+td span {
+  margin-left: auto;
+  font-size: 12px;
+  letter-spacing: 0;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 24px;
+  background: #eef3ef;
+  color: #50665b;
+  white-space: nowrap;
+}
+.source {
+  gap: 6px;
+}
+.source:before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.live,
+span.Low {
+  color: #116043;
+  background: #e0f6e9;
+}
+span.High,
+[role="alert"] {
+  color: #992c20;
+  background: #ffede8;
+}
+span.Medium,
+aside {
+  background: #fff1d4;
+  color: #785306;
+}
+/* Keep the four measurements aligned with the forecast below. */
+.now {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  margin: 20px 0;
+  padding-bottom: 21px;
+  border-bottom: 1px solid var(--border);
+}
+.now b {
+  white-space: nowrap;
+  font-size: 46px;
+}
+.now b small {
+  font-size: 26px;
+}
+.now div {
+  padding-left: 18px;
+  border-left: 1px solid var(--border);
+}
+.now div small {
+  color: var(--muted);
+  font-size: 13px;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+.now div strong {
+  font-size: 18px;
+}
+.now svg {
+  color: #518299;
+}
+.sub {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.sub .source {
+  background: none;
+  padding: 0;
+}
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.days div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 9px 2px;
+  color: var(--muted);
+  background: #f6f8f7;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.days div:first-child {
+  background: #e6f4e9;
+  color: var(--green);
+}
+.days svg.lucide {
+  width: 25px;
+  height: 25px;
+  margin: 3px 0;
+}
+.rain {
+  color: #407da8;
+  fill: #d4ebfa;
+}
+.sun {
+  color: #df9413;
+  fill: #ffdd65;
+}
+.days strong {
+  color: var(--ink);
+  font-size: 14px;
+}
+.days small {
+  font-size: 12px;
+  font-weight: 400;
+}
+.weather details {
+  margin-top: 16px;
+  font-size: 13px;
+}
+.risk {
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(150deg, #fff 35%, #eff8ed);
+}
+.risk h2 img {
+  border-radius: 16px;
+  margin-right: 5px;
+  box-shadow: 0 0 0 3px #e5efdd;
+}
+.rain-track {
+  height: 4px;
+  width: 70%;
+  background: #dce6ec;
+  border-radius: 4px;
+  margin-top: 3px;
+}
+.rain-track i {
+  display: block;
+  height: 100%;
+  background: #3577a3;
+  border-radius: inherit;
+}
+h3 {
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: -0.6px;
+  margin: 16px 0 6px;
+}
+h3 + p {
+  text-align: center;
+  max-width: 310px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+.primary,
+aside button {
+  background: var(--green);
+  color: white;
+}
+.primary:hover,
+aside button:hover {
+  background: #0b4831;
+}
+.primary {
+  margin-top: auto;
+  padding: 15px;
+  font-size: 15px;
+}
+.risk details {
+  margin-bottom: 16px;
+}
+.between {
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+.risk-scale {
+  display: flex;
+  gap: 5px;
+  margin: 12px 0 21px;
+}
+.risk-scale span {
+  flex: 1;
+  text-align: center;
+  padding: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 5px solid #dae5df;
+}
+.risk-scale [aria-current="true"] {
+  font-weight: bold;
+  border-color: currentColor;
+  border-radius: 5px;
+}
+.risk-scale span.Low {
+  color: #116043;
+}
+.risk-scale span.Medium {
+  color: #885512;
+}
+.risk-scale span.High {
+  color: #992c20;
+}
+aside strong {
+  text-transform: capitalize;
+}
+aside {
+  margin-bottom: 16px;
+  border-radius: 12px;
+  padding: 15px;
+}
+aside button {
+  margin-left: auto;
+}
+.map {
+  height: 216px;
+  background: #e8f0e8;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+.recharts-wrapper {
+  font-size: 12px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  white-space: nowrap;
+}
+th,
+td {
+  padding: 15px;
+  border-bottom: 1px solid var(--border);
+}
+th {
+  background: #f2f7f3;
+  color: var(--muted);
+  font-size: 13px;
+}
+tbody tr:hover {
+  background: #f5faf6;
+}
+footer {
+  margin: 22px 0;
+  font-size: 13px;
+}
+@media (max-width: 1000px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    background-size: cover;
+    background-position: right center;
+    background-image:
+      linear-gradient(90deg, #062e25ee, #063b2cc9 48%, transparent 86%),
+      url("/paddy.jpg");
+  }
+  .risk {
+    min-height: 355px;
+  }
+  nav small {
+    margin: 0;
+  }
+}
+@media (max-width: 720px) {
+  nav {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 14px 0;
+  }
+  .tabs {
+    order: 3;
+    width: 100%;
+    margin-top: 5px;
+  }
+  .tabs button {
+    flex: 1 0 auto;
+    padding: 10px 5px;
+    font-size: 13px;
+  }
+  nav strong {
+    font-size: 21px;
+  }
+  nav small {
+    font-size: 12px;
+  }
+  main {
+    padding: 16px 0;
+  }
+  .hero {
+    padding: 94px 18px 22px;
+    background-position: 79% center;
+    background-image:
+      linear-gradient(180deg, transparent 6%, #062f25cc 46%, #062f25fa),
+      url("/paddy.jpg");
+  }
+  .row {
+    gap: 8px 14px;
+    font-size: 12px;
+  }
+  .row span {
+    gap: 5px;
+  }
+  section {
+    padding: 18px 14px;
+  }
+  .grid {
+    gap: 16px;
+  }
+  h2 {
+    font-size: 17px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .source {
+    font-size: 11px;
+    padding: 4px 7px;
+  }
+  .now {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .now div {
+    padding-left: 10px;
+  }
+  .now div:nth-child(3) {
+    padding-left: 0;
+    border: 0;
+  }
+  .days {
+    gap: 2px;
+  }
+  .days div {
+    font-size: 11px;
+    border-radius: 7px;
+    padding: 7px 0;
+  }
+  .days strong,
+  .days em {
+    display: block;
+    text-align: center;
+    font-size: 12px;
+  }
+  .days small {
+    font-size: 10px;
+  }
+  aside {
+    flex-wrap: wrap;
+  }
+}
+@media (max-width: 375px) {
+  .days {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .tabs button {
+    font-size: 12px;
+    gap: 4px;
+  }
+}

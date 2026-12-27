@@ -1,0 +1,18 @@
+{
+  "model_name": "RandomForestRegressor",
+  "cv_rmse": {
+    "RandomForestRegressor": 0.1917125648109775,
+    "XGBRegressor": 0.22829519614908741
+  },
+  "test_rmse": 0.28278884829166345,
+  "thresholds": [
+    1.44164,
+    1.8339590000000001
+  ],
+  "feature_contributions": {
+    "rainfall": 0.19013220145339002,
+    "temperature": 0.20727705440889185,
+    "humidity": 0.11007013734020435,
+    "soil_moisture": 0.49252060679751375
+  }
+}

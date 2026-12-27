@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 630" fill="#397959">
+  <!-- Slender leaves and paired grains on a bending rice stalk. -->
+  <defs>
+    <path id="grain" d="M0 0Q-13 11 -6 27Q4 16 0 0"/>
+    <g id="ear">
+      <path d="M0 0Q40 -120 109 -47" fill="none" stroke="#397959" stroke-width="2"/>
+      <use href="#grain" transform="translate(23 -47) rotate(26)"/>
+      <use href="#grain" transform="translate(33 -57) rotate(65)"/>
+      <use href="#grain" transform="translate(42 -63) rotate(10)"/>
+      <use href="#grain" transform="translate(55 -67) rotate(59)"/>
+      <use href="#grain" transform="translate(61 -67)"/>
+      <use href="#grain" transform="translate(74 -66) rotate(-23)"/>
+      <use href="#grain" transform="translate(86 -63) rotate(-9)"/>
+      <use href="#grain" transform="translate(97 -57) rotate(-31)"/>
+      <use href="#grain" transform="translate(108 -48) rotate(-49)"/>
+    </g>
+  </defs>
+  <g opacity=".24">
+    <path d="M-24 630Q80 391 64 136M-15 630Q4 482 119 288" fill="none" stroke="#397959" stroke-width="4"/>
+    <use href="#ear" transform="translate(64 137) rotate(-19)"/>
+    <use href="#ear" transform="translate(118 289) rotate(13) scale(.86)"/>
+    <path d="M54 348Q38 245 -33 159Q42 209 54 348M52 321Q81 171 187 133Q99 188 52 321M27 485Q-1 305 -65 282Q19 321 27 485M35 450Q105 338 252 355Q126 362 35 450M-6 605Q35 424 218 419Q62 449 -6 605"/>
+  </g>
+</svg>
